@@ -253,6 +253,18 @@ details p{padding:0 48px 26px 0;font-size:17px;font-weight:300;color:var(--sub);
   ttq.page();
 }(window, document, 'ttq');
 </script>
+<!-- Meta Pixel · Tenkai web -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1070617112332553');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1070617112332553&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -601,7 +613,7 @@ details p{padding:0 48px 26px 0;font-size:17px;font-weight:300;color:var(--sub);
     if(d.nombre.split(/\s+/).filter(Boolean).length<2){err.textContent='Completá tu nombre y apellido.';return;}
     if(d.celular.replace(/\D/g,'').length<8){err.textContent='Revisá el celular: parece incompleto.';return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.mail)){err.textContent='Revisá el mail: parece incompleto.';return;}
-    function ok(demo){document.getElementById('okmail').textContent=d.mail;document.getElementById('demo').hidden=!demo;vForm.hidden=true;try{if(window.ttq)ttq.track('SubmitForm');}catch(e){}
+    function ok(demo){document.getElementById('okmail').textContent=d.mail;document.getElementById('demo').hidden=!demo;vForm.hidden=true;try{if(window.ttq)ttq.track('SubmitForm');}catch(e){}try{if(window.fbq)fbq('track','Lead');}catch(e){}
 vOk.hidden=false;form.reset();setPais();}
     sub.disabled=true;sub.textContent='Enviando…';
     if(!ENDPOINT){setTimeout(function(){sub.disabled=false;sub.textContent='Quiero conocer el valor';ok(true);},500);return;}

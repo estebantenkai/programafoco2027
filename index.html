@@ -288,8 +288,8 @@ src="https://www.facebook.com/tr?id=1070617112332553&ev=PageView&noscript=1"></n
       <h1><span class="l"><span>Ponele</span></span><span class="l"><span>foco a</span></span><span class="l"><span>tu 2027.</span></span></h1>
       <p class="lead">Ocho encuentros de coaching ejecutivo para trabajar lo que más te importa y cumplir tus objetivos, con alguien que te acompañe durante todo el año.</p>
       <div class="acts">
-        <a class="btn white" href="https://tufichadeinicio.netlify.app/" target="_blank" rel="noopener">Reservar mi cupo</a>
-        <button type="button" class="btn ghost" data-open="info">Conocer el valor</button>
+        <button type="button" class="btn white" data-open="info">Conocer el valor</button>
+        <a class="btn ghost" href="https://tufichadeinicio.netlify.app/" target="_blank" rel="noopener">Reservar mi cupo</a>
       </div>
       <p class="mini">Cupos limitados.</p>
     </div>
@@ -424,8 +424,8 @@ src="https://www.facebook.com/tr?id=1070617112332553&ev=PageView&noscript=1"></n
       <p>Dejá tus datos y te enviamos por mail el valor del programa y las formas de pago.</p>
       <form id="f" novalidate>
         <label>Nombre y apellido<input type="text" name="nombre" autocomplete="name" required></label>
-        <label>Celular<input type="tel" name="celular" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 2345 6789" required></label>
         <label>Mail<input type="email" name="mail" autocomplete="email" required></label>
+        <label>Celular (opcional)<input type="tel" name="celular" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 2345 6789"></label>
         <label>País<select name="pais" autocomplete="country-name"><option>Argentina</option><option>Chile</option><option>Uruguay</option><option>Paraguay</option><option>Bolivia</option><option>Perú</option><option>Colombia</option><option>Ecuador</option><option>Venezuela</option><option>México</option><option>Costa Rica</option><option>Panamá</option><option>República Dominicana</option><option>Brasil</option><option>España</option><option>Estados Unidos</option><option>Otro país</option></select></label>
         <label class="chk"><input type="checkbox" name="cliente"> Ya trabajé con Tenkai</label>
         <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -611,7 +611,7 @@ src="https://www.facebook.com/tr?id=1070617112332553&ev=PageView&noscript=1"></n
     var d={nombre:form.nombre.value.trim(),celular:form.celular.value.trim(),mail:form.mail.value.trim(),pais:form.pais.value,cliente:form.cliente.checked,web:form.web.value};
     if(d.web)return;
     if(d.nombre.split(/\s+/).filter(Boolean).length<2){err.textContent='Completá tu nombre y apellido.';return;}
-    if(d.celular.replace(/\D/g,'').length<8){err.textContent='Revisá el celular: parece incompleto.';return;}
+    if(d.celular&&d.celular.replace(/\D/g,'').length<8){err.textContent='Revisá el celular: parece incompleto.';return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.mail)){err.textContent='Revisá el mail: parece incompleto.';return;}
     function ok(demo){document.getElementById('okmail').textContent=d.mail;document.getElementById('demo').hidden=!demo;vForm.hidden=true;try{if(window.ttq)ttq.track('SubmitForm');}catch(e){}try{if(window.fbq)fbq('track','Lead');}catch(e){}
 vOk.hidden=false;form.reset();setPais();}

@@ -27,8 +27,8 @@ body{font-family:var(--f);background:var(--paper);color:var(--ink);font-size:17p
 img{max-width:100%;display:block}
 .wrap{width:100%;max-width:620px;margin:0 auto;padding:0 22px}
 .tk{background:var(--tk) left center/contain no-repeat;display:inline-block;flex:0 0 auto}
-.tk-d{width:44px;height:31px;filter:brightness(0)}
-.s-dark .tk-f{width:52px;height:37px;margin:0 auto 18px;display:block}
+.tk-d{width:56px;height:40px;filter:brightness(0)}
+.tk-f{width:58px;height:41px;margin:0 auto 18px;display:block}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
@@ -37,8 +37,8 @@ img{max-width:100%;display:block}
 /* header */
 .hdr{position:sticky;top:0;z-index:40;background:rgba(246,245,250,.93);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:13px;height:60px}
-.hdr .pill{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;
+.hdr .wrap{display:flex;align-items:center;gap:13px;height:68px}
+.hdr .pill{margin-left:auto;font-size:13.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
   color:var(--mag);border:1.4px solid var(--line);border-radius:20px;padding:6px 13px}
 
 /* hero */
@@ -207,7 +207,7 @@ h2{font-size:27px;line-height:1.18;font-weight:800;letter-spacing:-.7px;margin-b
 /* ritmo */
 
 /* bio */
-.bio .ph{width:140px;height:187px;background:var(--foto) 50% 18%/cover no-repeat;border-radius:18px;margin-bottom:18px}
+.bio .ph{width:172px;height:172px;background:var(--foto) 50% 12%/cover no-repeat;border-radius:50%;margin:0 auto 22px}
 .bio p{color:var(--sub);margin-bottom:12px}
 .creds{list-style:none;margin-top:16px}
 .creds li{font-size:15px;color:var(--sub);padding:9px 0;border-top:1px solid var(--line)}
@@ -269,7 +269,7 @@ footer .cp{font-size:13px;margin-top:16px;opacity:.75}
   h2{font-size:33px}
   .slide{flex:0 0 46%}
   .bio{display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:start}
-  .bio .ph{width:170px;height:227px;margin-bottom:0}
+  .bio .ph{width:170px;height:170px;margin:0}
   .prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   .sticky{display:none}
   .modal{align-items:center}.sheet{border-radius:22px}
@@ -304,7 +304,10 @@ footer .cp{font-size:13px;margin-top:16px;opacity:.75}
 
   /* el test, el precio y los cupos, centrados y contenidos */
   .quiz,.seats{max-width:760px;margin-left:auto;margin-right:auto}
-  .cur,.preveal,#valor .note,#valor .cta-row{max-width:760px}
+  #valor .wrap{text-align:center}
+  #valor .eyebrow{justify-content:center}
+  .cur,.preveal,#valor .note,#valor .cta-row,#valor .intro{max-width:760px;margin-left:auto;margin-right:auto}
+  .pcard,.pprev{text-align:left}
   .pgrid{gap:16px}
   .pcard{padding:30px 28px}
   .pv{font-size:40px;letter-spacing:-1.6px}
@@ -335,9 +338,7 @@ footer .cp{font-size:13px;margin-top:16px;opacity:.75}
 
   .end{padding:96px 0}
   .end .wrap{text-align:center}
-  .end .cta-row{margin-left:auto;margin-right:auto}
-  footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left}
-  .tk-f{margin:0}
+  .end .intro,.end .cta-row{margin-left:auto;margin-right:auto}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
@@ -455,9 +456,10 @@ fbq('init','1070617112332553'); fbq('track','PageView');
 
 <section>
   <div class="wrap rv">
+    <div class="eyebrow">Un minuto</div>
+    <h2>¿Cuánto foco tenés hoy?</h2>
+    <p class="intro">Cuatro preguntas rápidas y una devolución que aparece acá mismo.</p>
     <div class="quiz" id="quiz">
-      <h3>¿Cuánto foco tenés hoy?</h3>
-      <p class="qs">Cuatro preguntas. La devolución aparece acá mismo.</p>
       <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
       <div id="qbody"></div>
       <div class="qres" id="qres">

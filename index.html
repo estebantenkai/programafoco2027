@@ -738,8 +738,18 @@ fbq('init','1070617112332553'); fbq('track','PageView');
       cur.classList.toggle('usd',m==='usd');
       cur.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cur===m));});
     }
+    /* interés real en el valor: una sola vez por visita */
+    var visto=false;
+    function vioValor(){
+      if(visto)return; visto=true;
+      try{if(window.ttq)ttq.track('ViewContent');}catch(e){}
+      try{if(window.fbq)fbq('track','ViewContent',{content_name:'foco_2027_valor'});}catch(e){}
+      try{if(window.gtag)gtag('event','ver_valor');}catch(e){}
+    }
+    document.querySelectorAll('a[href="#valor"]').forEach(function(a){a.addEventListener('click',vioValor);});
     var rev=document.getElementById('preveal'), hint=document.getElementById('phint');
     cur.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+      vioValor();
       cur.classList.add('on'); rev.classList.remove('locked');
       hint.textContent = b.dataset.cur==='usd'
         ? 'Para quienes están fuera de Argentina.'
